@@ -35,7 +35,7 @@ namespace fc { namespace ecc {
 
         // secp256k1-zkp declares several pointer arguments non-null even when
         // the corresponding count is zero. std::vector::data() is null for an
-        // empty vector, so pass a non-null dummy instead (finding F-017).
+        // empty vector, so pass a non-null dummy instead.
         inline const unsigned char* const* nonnull_ptrs( const std::vector<const unsigned char*>& v )
         {
            static const unsigned char dummy_byte = 0;
@@ -297,7 +297,7 @@ namespace fc { namespace ecc {
                                                 &min_val,
                                                 &max_val,
                                                 commit.data(),
-                                                (const unsigned char*)proof.data(),
+                                                detail::nonnull_bytes(proof),
                                                 proof.size() ) );
 
         message_out = std::string( msg, mlen );
@@ -312,7 +312,7 @@ namespace fc { namespace ecc {
                                               (int*)&result.mantissa, 
                                               (uint64_t*)&result.min_value, 
                                               (uint64_t*)&result.max_value, 
-                                              (const unsigned char*)proof.data(), 
+                                              detail::nonnull_bytes(proof),
                                               (int)proof.size() ) );
 
         return result;
