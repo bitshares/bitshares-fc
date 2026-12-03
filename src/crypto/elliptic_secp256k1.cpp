@@ -9,6 +9,7 @@
 #include <fc/exception/exception.hpp>
 #include <fc/log/logger.hpp>
 
+#include <array>
 #include <assert.h>
 #include <secp256k1.h>
 
@@ -39,8 +40,8 @@ namespace fc { namespace ecc {
         inline const unsigned char* const* nonnull_ptrs( const std::vector<const unsigned char*>& v )
         {
            static const unsigned char dummy_byte = 0;
-           static const unsigned char* const dummy_ptrs[1] = { &dummy_byte };
-           return v.empty() ? dummy_ptrs : v.data();
+           static const std::array<const unsigned char*, 1> dummy_ptrs{ { &dummy_byte } };
+           return v.empty() ? dummy_ptrs.data() : v.data();
         }
 
         inline const unsigned char* nonnull_bytes( const std::vector<char>& v )
@@ -233,7 +234,11 @@ namespace fc { namespace ecc {
         blind_factor_type result;
         std::vector<const unsigned char*> blinds(blinds_in.size());
         for( uint32_t i = 0; i < blinds_in.size(); ++i ) blinds[i] = (unsigned char*) blinds_in[i].data();
-        FC_ASSERT( secp256k1_pedersen_blind_sum( detail::_get_context(), (unsigned char*) result.data(), detail::nonnull_ptrs(blinds), blinds_in.size(), non_neg ) );
+        FC_ASSERT( secp256k1_pedersen_blind_sum( detail::_get_context(),
+                                                (unsigned char*) result.data(),
+                                                detail::nonnull_ptrs(blinds),
+                                                blinds_in.size(),
+                                                non_neg ) );
         return result;
      }
 
@@ -245,12 +250,21 @@ namespace fc { namespace ecc {
         std::vector<const unsigned char*> neg_commits(neg_commits_in.size());
         for( uint32_t i = 0; i < neg_commits_in.size(); ++i ) neg_commits[i] = neg_commits_in[i].data();
 
-        return secp256k1_pedersen_verify_tally( detail::_get_context(), detail::nonnull_ptrs(commits), commits.size(), detail::nonnull_ptrs(neg_commits), neg_commits.size(), excess  );
+        return secp256k1_pedersen_verify_tally( detail::_get_context(),
+                                                detail::nonnull_ptrs(commits),
+                                                commits.size(),
+                                                detail::nonnull_ptrs(neg_commits),
+                                                neg_commits.size(),
+                                                excess  );
      }
 
      bool            verify_range( uint64_t& min_val, uint64_t& max_val, const commitment_type& commit, const std::vector<char>& proof )
      {
-        return secp256k1_rangeproof_verify( detail::_get_context(), &min_val, &max_val, commit.data(), detail::nonnull_bytes(proof), proof.size() );
+        return secp256k1_rangeproof_verify( detail::_get_context(),
+                                            &min_val, &max_val,
+                                            commit.data(),
+                                            detail::nonnull_bytes(proof),
+                                            proof.size() );
      }
 
      std::vector<char>    range_proof_sign( uint64_t min_value, 
