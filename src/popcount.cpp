@@ -32,7 +32,7 @@ uint8_t popcount( uint64_t v )
 {
    // Public Domain code taken from http://graphics.stanford.edu/~seander/bithacks.html
    // The bit-hack needs a 64-bit accumulator: the final shifts are by 16 and
-   // 32 bits, which are invalid for uint8_t (finding F-007).
+   // 32 bits, which are invalid for uint8_t.
    uint64_t c;
    static const int S[] = {1, 2, 4, 8, 16, 32};
    static const uint64_t B[] = {0x5555555555555555, 0x3333333333333333, 0x0F0F0F0F0F0F0F0F,
