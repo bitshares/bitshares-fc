@@ -6,7 +6,16 @@
 #include <fc/variant.hpp>
 #include <fc/reflect/variant.hpp>
 
+#include <vector>
+
 BOOST_AUTO_TEST_SUITE(fc_crypto)
+
+// An empty proof must not be passed as a null pointer to secp256k1-zkp, whose
+// proof argument is declared non-null. It should be rejected cleanly.
+BOOST_AUTO_TEST_CASE(empty_range_proof_is_rejected)
+{
+   BOOST_CHECK_THROW( fc::ecc::range_get_info( std::vector<char>() ), fc::exception );
+}
 
 BOOST_AUTO_TEST_CASE(blind_test)
 {
