@@ -1,4 +1,6 @@
 #pragma once
+#include <cstring>
+
 #include <boost/endian/buffers.hpp>
 #include <fc/fwd.hpp>
 #include <fc/io/raw_fwd.hpp>
@@ -103,7 +105,18 @@ namespace std
     {
        size_t operator()( const fc::ripemd160& s )const
        {
-           return  *((size_t*)&s);
+          // Historically this returned the first sizeof(size_t) bytes of the
+          // digest read as a native size_t via a C-style pointer cast. That
+          // cast is undefined behavior: it may be misaligned and it violates
+          // strict aliasing (UBSan reports a misaligned load here).
+          //
+          // Copy the very same bytes into a properly aligned size_t instead.
+          // The returned value is bit-for-bit identical on every platform, so
+          // existing bucket placement / performance behavior is retained; only
+          // the undefined load is removed.
+          size_t result;
+          std::memcpy( &result, &s, sizeof( result ) );
+          return result;
        }
     };
 }

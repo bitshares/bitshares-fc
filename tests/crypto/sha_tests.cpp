@@ -9,6 +9,8 @@
 #include <fc/crypto/sha512.hpp>
 #include <fc/exception/exception.hpp>
 
+#include <cstring>
+#include <functional>
 #include <iostream>
 
 // SHA test vectors taken from http://www.di-mgt.com.au/sha_testvectors.html
@@ -107,6 +109,24 @@ BOOST_AUTO_TEST_CASE(ripemd160_test)
     test<fc::ripemd160>( TEST5, "52783243c1697bdbe16d37f97f68f08325dc1528" );
     test_big<fc::ripemd160>( "29b6df855772aa9a95442bf83b282b495f9f6541" );
     test_stream<fc::ripemd160>();
+}
+
+BOOST_AUTO_TEST_CASE(ripemd160_std_hash_retains_legacy_value)
+{
+   // std::hash<fc::ripemd160> must keep returning the native size_t formed
+   // by the first sizeof(size_t) bytes of the digest, exactly as the old
+   // *((size_t*)&s) expression did, while performing no undefined load.
+   const fc::ripemd160 digest( "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc" );
+
+   size_t expected;
+   std::memcpy( &expected, &digest, sizeof( expected ) );
+   BOOST_CHECK_EQUAL( std::hash<fc::ripemd160>{}( digest ), expected );
+
+   // Only the leading bytes participate, as before: changing the final byte
+   // of the digest must not change the hash.
+   fc::ripemd160 other = digest;
+   other.data()[other.data_size() - 1] ^= 1;
+   BOOST_CHECK_EQUAL( std::hash<fc::ripemd160>{}( other ), expected );
 }
 
 BOOST_AUTO_TEST_CASE( hash160_test )
