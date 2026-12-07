@@ -18,7 +18,6 @@ jobs:
                      ccache \
                      parallel \
                      libboost-thread-dev \
-                     libboost-iostreams-dev \
                      libboost-date-time-dev \
                      libboost-system-dev \
                      libboost-filesystem-dev \
@@ -27,9 +26,6 @@ jobs:
                      libboost-test-dev \
                      libboost-context-dev \
                      libboost-regex-dev \
-                     libzstd-dev \
-                     libbz2-dev \
-                     liblzma-dev \
                      libboost-coroutine-dev
     - uses: actions/checkout@v7
       with:
