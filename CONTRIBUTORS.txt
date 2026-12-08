@@ -4,8 +4,8 @@ Contributors to this repository, in descending order by number of commits. Updat
 ==============================================================================
 
 Daniel Larimer <bytemaster@users.noreply.github.com>
-Peter Conrad <conrad@quisquis.de>
 abitmore <abitmore@users.noreply.github.com>
+Peter Conrad <conrad@quisquis.de>
 Eric Frias <efrias@syncad.com>
 John M. Jones <jmjatlanta@gmail.com>
 Vikram Rajkumar <vikramrajkumar@users.noreply.github.com>
@@ -19,6 +19,7 @@ Valera Cogut <info@valeracogut.com>
 Michael Vandeberg <mvandeberg@users.noreply.github.com>
 Nikolai Mushegian <nikolai.mushegian@gmail.com>
 Qi Xing <cwyyprog@163.com>
+froooze <alex@shilfe.de>
 HackFisher <hackfisher@gmail.com>
 Valentine Zavgorodnev <i@valzav.com>
 Anton Autushka <antoninus.liberalis@gmail.com>
@@ -50,5 +51,6 @@ ioBanker <37595908+ioBanker@users.noreply.github.com>
 kinglaw <58291@qq.com>
 liukunyu <boss.liuky@gmail.com>
 lubos.ilcik <lubos.ilcik@touch4it.com>
+nullcoset <nullcoset@onet.pl>
 phoenixint <nsharp@phoenix-int.com>
 sinetek <pitwuu@gmail.com>
